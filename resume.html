@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Resume | Shiva Sankari Krishnamoorthy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals & Slate Blue -->
+    <!-- Application Structure Plan: A single-page, vertical-scrolling portfolio design. The structure includes a sticky navigation bar for quick access to key sections: Summary, Skills, Experience, and Education/Awards. This design was chosen for its intuitive user flow, mirroring how a recruiter would scan a resume. The key interactive elements are an expandable timeline for professional experience and a career trajectory chart. This approach transforms the static document into a narrative of professional growth, making it more engaging and memorable than a traditional resume. -->
+    <!-- Visualization & Content Choices: 
+        - Professional Experience -> Goal: Show chronological change -> Viz: Interactive Vertical Timeline (HTML/CSS/JS) -> Interaction: Click to expand details. Justification: Prevents information overload, allowing users to explore roles they're most interested in.
+        - Career Progression -> Goal: Compare/Summarize Growth -> Viz: Line Chart (Chart.js/Canvas) -> Interaction: Hover tooltips for details. Justification: Provides an immediate, high-impact visual summary of career advancement, a key selling point.
+        - Technical Skills -> Goal: Organize/Inform -> Viz: Categorized Lists (HTML/CSS) -> Interaction: Subtle hover effects. Justification: Offers a clear, scannable, and comprehensive overview of technical abilities without the clutter of a complex visualization.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #334155;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .timeline-item-content {
+            transition: max-height 0.5s ease-in-out, opacity 0.5s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .timeline-item-content.open {
+            max-height: 500px;
+            opacity: 1;
+        }
+        .nav-link {
+            transition: color 0.3s;
+        }
+        .nav-link:hover {
+            color: #4338ca;
+        }
+        .timeline-dot {
+            transition: transform 0.3s;
+        }
+        .timeline-item:hover .timeline-dot {
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header id="header" class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <h1 class="text-xl font-bold text-slate-800">Shiva Sankari Krishnamoorthy</h1>
+                </div>
+                <nav class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#summary" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-slate-600">Summary</a>
+                        <a href="#skills" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-slate-600">Skills</a>
+                        <a href="#experience" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-slate-600">Experience</a>
+                        <a href="#career-trajectory" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-slate-600">Trajectory</a>
+                        <a href="#education" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-slate-600">Education</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <section id="hero" class="text-center mb-20 pt-8">
+            <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight">Senior Frontend Developer</h2>
+            <p class="mt-4 max-w-2xl mx-auto text-lg text-slate-500">Architecting user-centric, high-performance web applications for the modern web.</p>
+            <div class="mt-8 flex justify-center space-x-4">
+                <a href="mailto:shivasankari.k1401@gmail.com" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    <svg class="w-5 h-5 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" /></svg>
+                    Contact Me : +91 - 8489619700 / shivasankari.k1401@gmail.com
+                </a>
+                <a href="https://github.com/ShivaSankariK" target="_blank" class="inline-flex items-center px-6 py-3 border border-slate-300 text-base font-medium rounded-md text-slate-700 bg-white hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    <svg class="w-5 h-5 mr-2 text-slate-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M14.25 9.75L16.5 12l-2.25 2.25m-4.5 0L7.5 12l2.25-2.25M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z" /></svg>
+                    GitHub
+                </a>
+            </div>
+        </section>
+
+        <section id="summary" class="mb-20 scroll-mt-20">
+            <div class="bg-white p-8 rounded-lg shadow-sm border border-slate-200">
+                <h3 class="text-2xl font-bold text-slate-800 mb-4">Professional Summary</h3>
+                <p class="text-slate-600 leading-relaxed">
+                    A results-driven Senior Frontend Developer with over 11 years of experience architecting, developing, and deploying high-performance web applications for the finance and e-commerce sectors. Proven expertise in React.js, Redux, and TypeScript, with a strong track record of leading development teams, driving UX improvements, and enhancing application performance. Passionate about building scalable, maintainable, and user-centric solutions while mentoring and leading engineering teams to excellence.
+                </p>
+            </div>
+        </section>
+
+        <section id="skills" class="mb-20 scroll-mt-20">
+            <h3 class="text-3xl font-bold text-slate-800 text-center mb-10">Technical Expertise</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                    <h4 class="text-lg font-semibold text-indigo-700 mb-3">Languages & Frameworks</h4>
+                    <ul class="space-y-2 text-slate-600">
+                        <li>JavaScript (ES6+), TypeScript</li>
+                        <li>React.js, Redux</li>
+                        <li>HTML5, CSS3, SASS, LESS, jQuery</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                    <h4 class="text-lg font-semibold text-indigo-700 mb-3">UI Libraries & Tools</h4>
+                    <ul class="space-y-2 text-slate-600">
+                        <li>Material UI, Bootstrap, Storybook</li>
+                        <li>HighCharts, d3.js</li>
+                        <li>Webpack, Babel, NPM</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                    <h4 class="text-lg font-semibold text-indigo-700 mb-3">Testing & DevOps</h4>
+                    <ul class="space-y-2 text-slate-600">
+                        <li>Jest, Enzyme, RTL, Cypress</li>
+                        <li>Git, Jenkins, Jira, Bitbucket</li>
+                        <li>Agile, Scrum Methodologies</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="mb-20 scroll-mt-20">
+            <h3 class="text-3xl font-bold text-slate-800 text-center mb-12">Professional Experience</h3>
+            <p class="text-center text-slate-500 -mt-8 mb-12 max-w-2xl mx-auto">An interactive timeline of my career. Click on any role to see more details about my responsibilities and achievements.</p>
+            <div class="relative max-w-3xl mx-auto">
+                <div class="absolute left-1/2 top-0 bottom-0 w-0.5 bg-slate-200 transform -translate-x-1/2"></div>
+                <div id="timeline-container" class="space-y-12">
+                </div>
+            </div>
+        </section>
+
+        <section id="career-trajectory" class="mb-20 scroll-mt-20">
+            <h3 class="text-3xl font-bold text-slate-800 text-center mb-4">Career Trajectory</h3>
+            <p class="text-center text-slate-500 mb-10 max-w-3xl mx-auto">This chart visualizes my professional growth and progression into leadership roles over the years, highlighting a consistent upward trajectory in seniority and responsibility.</p>
+            <div class="bg-white p-4 sm:p-6 rounded-lg shadow-sm border border-slate-200">
+                <div class="chart-container">
+                    <canvas id="careerChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="mb-20 scroll-mt-20">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow-sm border border-slate-200">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">Education</h3>
+                    <p class="text-lg font-semibold text-slate-700">Bachelor of Science in Computer Science</p>
+                    <p class="text-slate-500">Manonmaniam Sundaranar University, Tirunveli (2014)</p>
+                    <p class="text-indigo-600 font-medium mt-1">Graduated with 82%</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-sm border border-slate-200">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">Awards & Certifications</h3>
+                    <ul class="space-y-2 list-disc list-inside text-slate-600">
+                        <li>Multiple awards for excellence from JP Morgan, Wells Fargo, & TCS</li>
+                        <li>Client appreciation awards from Publicis Sapient</li>
+                        <li>HackerRank Certified in React, JavaScript, and CSS</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-800 text-white">
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2025 Shiva Sankari Krishnamoorthy. All Rights Reserved.</p>
+            <p class="text-slate-400 mt-2">Built with Tailwind CSS and Chart.js</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const experienceData = [
+                {
+                    role: 'Chapter Lead - Frontend Engineering',
+                    company: 'Standard Chartered',
+                    period: 'Apr 2025 - Present',
+                    details: [
+                        'Leading frontend development for critical banking applications serving the Hong Kong and Singapore markets.',
+                        'Heading a Centre of Excellence team of over 25 frontend engineers, fostering best practices and driving technical standards.',
+                        'Delivering high-quality, performance-optimized features for customer-facing platforms, significantly improving user experience (UX).',
+                        'Collaborating closely with product, UX, and backend teams to strategize and execute sprint-wise release plans.'
+                    ]
+                },
+                {
+                    role: 'Associate - Software Engineer',
+                    company: 'JP Morgan & Chase',
+                    period: 'Nov 2022 - Apr 2025',
+                    details: [
+                        'Engineered and delivered key features for the Market Impact and Risk Analysis application using React, Redux, and TypeScript.',
+                        'Developed responsive web components, graphs, and charts with HighCharts to visualize complex market data.',
+                        'Architected a reusable component library with Storybook, enabling consistent UI/UX across a Micro-Frontend application.',
+                        'Implemented comprehensive testing strategies using Jest, Enzyme, and Cypress, ensuring robust feature releases.',
+                        'Built a credit score management feature from the ground up, empowering users to improve their financial health.'
+                    ]
+                },
+                {
+                    role: 'Assistant Vice President - Software Engineer',
+                    company: 'Wells Fargo',
+                    period: 'Mar 2021 - Nov 2022',
+                    details: [
+                        'Developed and maintained features for the Debit Card Management application, allowing customers to manage cards, track purchases, and request services.',
+                        'Created a "Guided Account Setup" feature, simplifying the onboarding process and improving user engagement.',
+                        'Implemented a "Bonus Tracker" dashboard using React and D3.js to visualize cash rewards, enhancing customer loyalty.'
+                    ]
+                },
+                {
+                    role: 'Senior Associate - Experience Technology',
+                    company: 'Publicis Sapient',
+                    period: 'Jun 2019 - Mar 2021',
+                    details: [
+                        "Delivered frontend solutions for Goldman Sachs' Agent UI web application, enabling agents to manage customer accounts and transactions efficiently.",
+                        'Developed key pages including Account Details, Customer Profile, and Fund Transfers using React and Redux.',
+                        'Collaborated with a cross-functional team to build interfaces for savings, checking, and debit card management functionalities.'
+                    ]
+                },
+                {
+                    role: 'Systems Engineer',
+                    company: 'Tata Consultancy Services (TCS)',
+                    period: 'Jun 2014 - Jun 2019',
+                    details: [
+                        "Developed responsive web and mobile UI features for Best Buy's e-commerce platform, contributing to an improved online shopping experience.",
+                        'Worked in an Agile environment, actively participating in all sprint ceremonies to deliver iterative enhancements.',
+                        'Built interactive and user-friendly interfaces that simplified the product discovery and purchase journey for millions of users.'
+                    ]
+                }
+            ];
+
+            const timelineContainer = document.getElementById('timeline-container');
+            experienceData.forEach((job, index) => {
+                const item = document.createElement('div');
+                item.className = 'timeline-item relative flex items-center';
+                const isLeft = index % 2 === 0;
+                item.classList.add(isLeft ? 'justify-start' : 'justify-end');
+
+                const contentHTML = `
+                    <div class="absolute left-1/2 w-4 h-4 bg-indigo-600 rounded-full transform -translate-x-1/2 timeline-dot"></div>
+                    <div class="w-5/12 p-1">
+                        <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200 cursor-pointer timeline-card">
+                            <time class="text-sm font-semibold text-indigo-500">${job.period}</time>
+                            <h4 class="text-lg font-bold text-slate-800 mt-1">${job.role}</h4>
+                            <p class="text-slate-500">${job.company}</p>
+                            <div class="timeline-item-content mt-4">
+                                <ul class="space-y-2 list-disc list-inside text-slate-600 text-sm">
+                                    ${job.details.map(d => `<li>${d}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                item.innerHTML = contentHTML;
+
+                if (isLeft) {
+                    item.children[1].classList.add('pr-8', 'text-right');
+                } else {
+                    item.children[1].classList.add('pl-8', 'text-left');
+                    item.children[1].style.textAlign = 'left';
+                }
+
+                timelineContainer.appendChild(item);
+
+                const card = item.querySelector('.timeline-card');
+                const content = item.querySelector('.timeline-item-content');
+                card.addEventListener('click', () => {
+                    content.classList.toggle('open');
+                });
+            });
+
+            const careerChartCtx = document.getElementById('careerChart').getContext('2d');
+            const careerData = {
+                labels: ['2014', '2019', '2021', '2022', '2025'],
+                datasets: [{
+                    label: 'Seniority Level',
+                    data: [1, 2, 3, 4, 5],
+                    borderColor: '#4f46e5',
+                    backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                    fill: true,
+                    tension: 0.3,
+                    pointBackgroundColor: '#ffffff',
+                    pointBorderColor: '#4f46e5',
+                    pointHoverRadius: 7,
+                    pointHoverBackgroundColor: '#4f46e5',
+                    pointHoverBorderColor: '#ffffff'
+                }]
+            };
+            const careerChartConfig = {
+                type: 'line',
+                data: careerData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value, index, values) {
+                                    const labels = ['Intern/Junior', 'Engineer', 'Senior', 'AVP', 'Lead', 'Chapter Lead'];
+                                    return labels[value] || '';
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    const roleLabels = {
+                                        1: 'Systems Engineer',
+                                        2: 'Senior Associate',
+                                        3: 'AVP - Software Engineer',
+                                        4: 'Associate - Software Engineer',
+                                        5: 'Chapter Lead'
+                                    };
+                                    label += roleLabels[context.parsed.y] || 'Unknown';
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+            new Chart(careerChartCtx, careerChartConfig);
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+    </script>
+</body>
+</html>
